@@ -1,0 +1,12 @@
+# 바탕화면에서 복사된 이미지/문서 무시
+*.jpg
+*.png
+*.pdf
+*.xlsx
+*.pptx
+*.blend
+*.prproj
+*.lnk
+
+# 작업용 이미지 폴더는 포함
+!img/*.jpg
