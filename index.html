@@ -58,7 +58,7 @@
       <section class="instructor">
         <div class="container">
           <div class="instructor-text">
-            <h2><span class="highlight">굿쌤</span>&nbsp;&nbsp;선생님</h2>
+            <h2><span class="highlight">굿쌤</span>&nbsp;&nbsp;구경호 선생님</h2>
             <p class="sub">목표 점수를 향해 가는 길, 혼자라면 불안할 수 있습니다.<br />
               방향을 제시하고 성적이 오르는 방법을 알려드리겠습니다.</p>
       
@@ -86,7 +86,7 @@
       </section>
     <!-- 소개 끝 -->
     <!-- 학습전략 시작 -->
-      <section class="features">
+      <!-- <section class="features">
         <div class="container">
           <h2><span class="highlight">굿쌤 수학</span>의 4가지 핵심 학습 전략</h2>
           <div class="feature-box reverse">
@@ -132,7 +132,7 @@
               <span class="num num4">4</span>
             </div>
           </div>
-      </section>
+      </section> -->
     <!-- 학습전략 끝 -->
     <!-- 프로그램 안내 시작 -->
     <section class="program-section">
@@ -319,7 +319,7 @@
     </section>
     <!-- 프로그램 안내 끝 -->
        <!-- 커리큘럼 시작 -->
-       <section class="diagnosis" id="curriculum">
+       <!-- <section class="diagnosis" id="curriculum">
         <div class="container">
           <h2><span class="highlight">2027 수능 굿쌤 수학</span>&nbsp;커리큘럼</h2>
           <img src="img/curriculum.png" alt="굿쌤_커리큘럼" class="zoomable" />
@@ -328,7 +328,59 @@
       <dialog id="imgModal" class="img-modal" aria-label="이미지 확대 보기">
         <button type="button" class="close" aria-label="닫기">×</button>
         <img id="imgModalTarget" alt="">
-      </dialog>
+      </dialog> -->
+
+      <!-- 커리큘럼 시작 -->
+<section class="diagnosis" id="curriculum">
+  <div class="container">
+    <h2><span class="highlight">2027 수능 굿쌤 수학</span>&nbsp;커리큘럼</h2>
+
+    <!-- ✅ 유튜브 영상 (반응형) -->
+    <div class="curriculum-video">
+      <iframe
+        src="https://www.youtube.com/embed/55O6K3exWh4?rel=0&modestbranding=1"
+        title="2027학년도 커리큘럼 안내"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <!-- ✅ 자세히 보기 버튼 -->
+    <button class="curriculum-toggle neon" id="openCurriculum">
+      커리큘럼 보기
+      <span class="icon">
+        ↗
+      </span>
+    </button>
+</section>
+<!-- 커리큘럼 끝 -->
+
+<!-- ✅ 커리큘럼 이미지 모달(팝업) -->
+<div class="curriculum-modal" id="curriculumModal" aria-hidden="true">
+  <div class="curriculum-modal__backdrop" data-close="true"></div>
+
+  <div class="curriculum-modal__panel" role="dialog" aria-modal="true" aria-label="커리큘럼 자세히 보기">
+    <button class="curriculum-modal__close" type="button" id="closeCurriculum" aria-label="닫기">×</button>
+
+    <!-- 스와이프 갤러리 -->
+    <div class="curriculum-slider" id="curriculumSlider">
+      <!-- ✅ 이미지들: 여기에 원하는 만큼 추가 -->
+      <div class="slide"><img src="./img/curriculum_01.png" alt="커리큘럼 1"></div>
+      <div class="slide"><img src="./img/curriculum_02.png" alt="커리큘럼 2"></div>
+      <div class="slide"><img src="./img/curriculum_03.png" alt="커리큘럼 3"></div>
+      <div class="slide"><img src="./img/curriculum_04.png" alt="커리큘럼 4"></div>
+      <div class="slide"><img src="./img/curriculum_05.png" alt="커리큘럼 5"></div>
+      <div class="slide"><img src="./img/curriculum_06.png" alt="커리큘럼 6"></div>
+      <div class="slide"><img src="./img/curriculum_07.png" alt="커리큘럼 7"></div>
+      <div class="slide"><img src="./img/curriculum_08.png" alt="커리큘럼 8"></div>
+      <div class="slide"><img src="./img/curriculum_09.png" alt="커리큘럼 9"></div>
+    </div>
+
+    <!-- (선택) 인디케이터 -->
+    <!-- <div class="curriculum-dots" id="curriculumDots"></div> -->
+  </div>
+</div>
     <!-- 커리큘럼 끝 -->
     <!-- footer 시작 -->
       <footer class="footer" id="footer">

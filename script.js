@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
+  // 탭
   const tabs = document.querySelectorAll(".tab-btn");
   const contents = document.querySelectorAll(".tab-content");
 
@@ -7,49 +8,73 @@ document.addEventListener("DOMContentLoaded", function () {
     contents.forEach((content, i) => content.classList.toggle("active", i === index));
   }
 
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => {
-      activateTab(i);
-    });
-  });
-
+  tabs.forEach((tab, i) => tab.addEventListener("click", () => activateTab(i)));
   activateTab(0);
 
+  // 모달
+  const openBtn = document.getElementById("openCurriculum");
+  const modal = document.getElementById("curriculumModal");
+  const closeBtn = document.getElementById("closeCurriculum");
+  const slider = document.getElementById("curriculumSlider");
+  const dotsWrap = document.getElementById("curriculumDots");
 
-  // 커리큘럼 이미지 확대 기능
+  // ✅ 모달 요소가 없으면 여기서만 종료(탭은 유지)
+  if (!openBtn || !modal || !closeBtn || !slider) {
+    console.log("Modal elements missing:", { openBtn, modal, closeBtn, slider });
+    return;
+  }
 
-  const modal = document.getElementById("imgModal");
-  const modalImg = document.getElementById("imgModalTarget");
+  const slides = Array.from(slider.querySelectorAll(".slide"));
 
-  // 커리큘럼 이미지 + (원하면) 탭 이미지들도 같이 확대되도록
-  const zoomables = document.querySelectorAll("img.zoomable, .image-box img, .diagnosis img");
+  function setActiveDot(activeIndex) {
+    if (!dotsWrap) return;
+    const btns = dotsWrap.querySelectorAll("button");
+    btns.forEach((b, i) => b.classList.toggle("active", i === activeIndex));
+  }
 
-  zoomables.forEach((img) => {
-    // 커서 통일
-    img.style.cursor = "zoom-in";
-
-    img.addEventListener("click", () => {
-      if (!modal || !modalImg) return;
-
-      modalImg.src = img.src;
-      modalImg.alt = img.alt || "확대 이미지";
-      modal.showModal();
+  function buildDots() {
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = "";
+    slides.forEach((_, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.addEventListener("click", () => {
+        slider.scrollTo({ left: idx * slider.clientWidth, behavior: "smooth" });
+      });
+      dotsWrap.appendChild(b);
     });
+    setActiveDot(0);
+  }
+
+  function openModal() {
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    slider.scrollTo({ left: 0, behavior: "instant" });
+    setActiveDot(0);
+  }
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  openBtn.addEventListener("click", openModal);
+  closeBtn.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", (e) => {
+    if (e.target && e.target.dataset && e.target.dataset.close === "true") closeModal();
   });
 
-  // 닫기 버튼
-  if (modal) {
-    const closeBtn = modal.querySelector(".close");
-    if (closeBtn) closeBtn.addEventListener("click", () => modal.close());
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+  });
 
-    // 바깥 클릭 닫기 (dialog 자체 클릭이면 닫기)
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.close();
-    });
+  slider.addEventListener("scroll", () => {
+    const idx = Math.round(slider.scrollLeft / slider.clientWidth);
+    setActiveDot(Math.max(0, Math.min(idx, slides.length - 1)));
+  });
 
-    // ESC는 dialog 기본 지원이지만 확실히 보강
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.open) modal.close();
-    });
-  }
+  buildDots();
 });
