@@ -18,7 +18,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const slider = document.getElementById("curriculumSlider");
   const dotsWrap = document.getElementById("curriculumDots");
 
-  // ✅ 모달 요소가 없으면 여기서만 종료(탭은 유지)
   if (!openBtn || !modal || !closeBtn || !slider) {
     console.log("Modal elements missing:", { openBtn, modal, closeBtn, slider });
     return;
